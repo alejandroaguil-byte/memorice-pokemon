@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 64" shape-rendering="crispEdges" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#5753be"/><stop offset=".55" stop-color="#403a99"/><stop offset="1" stop-color="#302777"/>
+    </linearGradient>
+    <pattern id="diamonds" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#abaeff" opacity=".085" d="M6 0h1v2h2v2h2v1h1v2h-1v1H9v2H7v2H6v-2H4V8H2V7H0V5h2V4h2V2h2Z"/>
+    </pattern>
+    <path id="g" fill="#ffdb71" d="M0-2h1v1h1v1h1v1H2v1H1v1H0V2h-1V1h-1V0h1v-1h1Z"/>
+    <g id="corner">
+      <path fill="#b5adff" d="M6 5h9v1h-4v1H8v1H7v3H6v5H5V6h1Z"/>
+      <path fill="#8a8bea" d="M15 5h11v1H15ZM5 16h1v16H5Z"/>
+      <path fill="#ffde78" d="M9 8h1v1h1v1h-1v1H9v-1H8V9h1Z"/>
+    </g>
+  </defs>
+  <path fill="#171338" d="M4 0h44v1h2v1h1v2h1v56h-1v2h-1v1h-2v1H4v-1H2v-1H1v-2H0V4h1V2h1V1h2Z"/>
+  <path fill="#4c408b" d="M4 1h44v1h2v2h1v55h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2Z"/>
+  <path fill="#9685ef" d="M4 1h44v1h2v2h1v53h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2Z"/>
+  <path fill="#e6dbff" d="M4 1h44v1h2v2h-2V3H4v1H3v52H2v1H1V4h1V2h2Z"/>
+  <path fill="#26215e" d="M5 3h42v1h1v1h1v51h-1v1h-1v1H5v-1H4v-1H3V5h1V4h1Z"/>
+  <path id="area" fill="url(#sky)" d="M6 4h40v1h2v51h-2v1H6v-1H4V5h2Z"/>
+  <path fill="url(#diamonds)" d="M6 6h40v49H6Z"/>
+  <use href="#corner"/><use href="#corner" transform="translate(52 0) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 61) scale(1 -1)"/><use href="#corner" transform="translate(52 61) scale(-1 -1)"/>
+  <path fill="#aaa8ff" d="M11 24h1v1h-1ZM30 12h1v2h-1ZM19 13h1v1h-1ZM41 31h1v1h-1ZM17 46h1v1h-1ZM27 50h1v1h-1ZM12 38h1v1h-1ZM40 22h1v1h-1ZM31 46h1v1h-1Z"/>
+  <use href="#g" x="14" y="17"/><use href="#g" x="38" y="43"/>
+  <path fill="#eee4ff" d="M36 14h1v2h2v1h-2v2h-1v-2h-2v-1h2ZM13 42h1v2h2v1h-2v2h-1v-2h-2v-1h2Z"/>
+  <path fill="#1f154a" opacity=".45" d="M21 22h10v1h3v2h2v2h2v3h1v8h-1v3h-2v2h-2v2h-3v1H21v-1h-3v-2h-2v-2h-2v-3h-1v-8h1v-3h2v-2h2v-2h3Z"/>
+</svg>

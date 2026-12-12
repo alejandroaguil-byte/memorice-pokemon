@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#393caa">
+  <title>Memorice Pokémon</title>
+  <meta name="description" content="Voltea cartas, encuentra las parejas y completa tu álbum. Juega a tu ritmo o contra el reloj.">
+  <link rel="icon" href="assets/ball.svg">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="cards.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="book" viewBox="0 0 20 20">
+      <path fill="#28183e" d="M2 1h15v2h1v14h-1v2H2v-1H1V2h1Z"/>
+      <path fill="#c3c2f8" d="M3 14h13v4H3Z"/><path fill="white" d="M3 15h12v2H3Z"/>
+      <path fill="#ff656d" d="M2 2h14v13H2Z"/><path fill="#cf335d" d="M3 2h2v13H3Zm2 11h11v2H5Z"/>
+      <path fill="#ffb299" d="M5 2h10v1H5Z"/><path fill="#462551" d="M9 5h3v1h1v1h1v3h-1v1h-1v1H9v-1H8v-1H7V7h1V6h1Z"/>
+      <path fill="#fff4d5" d="M9 6h3v1h1v1H8V7h1Zm-1 3h5v1h-1v1H9v-1H8Z"/>
+    </symbol>
+    <symbol id="trophy" viewBox="0 0 20 20">
+      <path fill="#ec8b35" d="M5 2h10v1h4v5h-1v2h-2v1h-2v1h-2v3h2v2h2v2H4v-2h2v-2h2v-3H6v-1H4v-1H2V8H1V3h4ZM3 5v3h2V5Zm12 0v3h2V5Z"/>
+      <path fill="#ffda4f" d="M5 2h10v7h-2v2h-2v4h2v1H7v-1h2v-4H7V9H5Zm-4 1h4v2H3v3H1Zm14 0h4v5h-2V5h-2ZM5 17h10v1H5Z"/>
+      <path fill="#fff8ad" d="M5 2h10v1H5ZM7 4h2v4H7Z"/>
+    </symbol>
+    <symbol id="music" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M6 4h4V3h5V2h3v13h-1v1h-4v-1h-1v-3h1v-1h3V6h-4v1H8v10H7v1H3v-1H2v-3h1v-1h3Z"/>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M1 7h4V6h1V5h1V4h1V3h2v14H8v-1H7v-1H6v-1H5v-1H1Zm11 0h2v1h1v4h-1v1h-2v-2h1V9h-1Zm3-3h2v2h1v1h1v6h-1v1h-1v2h-2v-2h1v-2h1V8h-1V6h-1Z"/>
+    </symbol>
+    <symbol id="help" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M6 2h8v1h2v2h1v4h-2v2h-2v1h-2v2H8v-4h2V9h2V8h1V5H7v3H3V5h1V3h2Zm2 14h4v3H8Z"/>
+    </symbol>
+    <symbol id="pair" viewBox="0 0 20 20">
+      <path fill="#429fbc" d="M1 2h11v14H1Z"/><path fill="#93fff0" d="M1 2h10v2H3v11H1Z"/>
+      <path fill="#141633" d="M5 4h14v15H5Z"/><path fill="#4ce7ce" d="M6 5h12v13H6Z"/>
+      <path fill="#b1ffef" d="M6 5h12v1H7v11H6Z"/><path fill="#288cb0" d="M8 7h8v9H8Z"/>
+      <path fill="#aefff0" d="M11 9h2v1h1v3h-1v1h-2v-1h-1v-3h1Z"/>
+    </symbol>
+    <symbol id="target" viewBox="0 0 20 20">
+      <path fill="#ff6c87" d="M7 2h6v1h3v2h2v2h1v6h-1v2h-2v2h-3v1H7v-1H4v-2H2v-2H1V7h1V5h2V3h3Z"/>
+      <path fill="#fff5d9" d="M7 4h6v1h2v2h1v6h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2Z"/>
+      <path fill="#db3e69" d="M8 6h4v1h1v1h1v4h-1v1h-1v1H8v-1H7v-1H6V8h1V7h1Z"/>
+      <path fill="white" d="M9 9h2v2H9Z"/><path fill="#552050" d="M10 8h2V6h2V4h2v2h-1v2h-2v2h-3Z"/>
+      <path fill="#ffdb65" d="M14 3h2V1h2v2h2v1h-2v2h-4Z"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 20 20">
+      <path fill="#e39342" d="M7 1h6v1h3v2h2v3h1v6h-1v3h-2v2h-3v1H7v-1H4v-2H2v-3H1V7h1V4h2V2h3Z"/>
+      <path fill="#ffda62" d="M7 1h6v1h2v2h2v3h1v6h-2v2h-2v2H6v-1H4v-2H2v-2H1V7h1V4h2V2h3Z"/>
+      <path fill="#fffee1" d="M7 4h6v1h2v2h1v6h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2Z"/>
+      <path fill="#43285b" d="M9 5h2v5h3v2H9Z"/>
+    </symbol>
+    <symbol id="fire" viewBox="0 0 20 20">
+      <path fill="#fd5848" d="M7 0h2v1h2v2h2v2h1v3h1V5h1v2h1v2h1v6h-2v2h-2v1h-2v1H7v-1H5v-1H3v-3H2V9h1V7h1V5h1v3h1V6h2V2H7Z"/>
+      <path fill="#ffa342" d="M9 5h1v2h2v2h1v3h1v-2h2v5h-2v2h-2v2H7v-2H5v-2H4v-4h2v2h1v-3h2Z"/>
+      <path fill="#fff48b" d="M10 11h1v2h1v2h1v3h-1v1H8v-1H7v-4h2v-1h1Z"/>
+    </symbol>
+    <symbol id="bulb" viewBox="0 0 20 20">
+      <path fill="#f99832" d="M7 2h6v1h2v2h1v5h-1v2h-2v3H7v-3H5v-2H4V5h1V3h2Z"/>
+      <path fill="#ffdd53" d="M7 2h6v2h2v6h-2v2h-2v2H8v-3H6V9H4V5h1V3h2Z"/>
+      <path fill="#fffcbd" d="M7 4h4v2H8v3H6V6h1Z"/>
+      <path fill="#ffdc62" d="M0 6h2v2H0Zm18 0h2v2h-2ZM2 1h2v2H2Zm14 0h2v2h-2Z"/>
+      <path fill="#cbd1ff" d="M7 16h6v2h-2v1H9v-1H7Z"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 20 20"><path fill="currentColor" d="M4 3h4v14H4Zm8 0h4v14h-4Z"/></symbol>
+    <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2h3v2h3v2h3v2h3v1h2v2h-2v1h-3v2h-3v2h-3v2H4Z"/></symbol>
+    <symbol id="close" viewBox="0 0 20 20"><path fill="currentColor" d="M3 3h3v2h2v2h4V5h2V3h3v3h-2v2h-2v4h2v2h2v3h-3v-2h-2v-2H8v2H6v2H3v-3h2v-2h2V8H5V6H3Z"/></symbol>
+  </defs>
+</svg>
+<div id="lights" aria-hidden="true"></div>
+<header>
+  <button id="album" class="key"><svg aria-hidden="true"><use href="#book"/></svg>Mi álbum</button>
+  <nav aria-label="Menú del juego">
+    <button id="records" class="key" aria-label="Récords" title="Récords"><svg><use href="#trophy"/></svg></button>
+    <button id="song" class="key" aria-label="Música" title="Música" aria-pressed="true"><svg><use href="#music"/></svg></button>
+    <button id="sfx" class="key" aria-label="Efectos de sonido" title="Efectos de sonido" aria-pressed="true"><svg><use href="#sound"/></svg></button>
+    <button id="info" class="key" aria-label="Cómo jugar" title="Cómo jugar"><svg><use href="#help"/></svg></button>
+  </nav>
+</header>
+<main>
+  <div class="brand">
+    <h1><img src="assets/title.svg" alt="Memorice Pokémon"></h1>
+    <div id="notice" role="status"></div>
+  </div>
+  <section class="panel stats" aria-label="Marcador">
+    <div class="stat"><svg><use href="#pair"/></svg><span>Parejas</span><span class="pair-count"><b id="pairs">0</b><span id="total">/8</span></span></div>
+    <div id="progress" aria-hidden="true"></div>
+    <div class="stat"><svg><use href="#target"/></svg><span>Intentos</span><b id="tries">0</b></div>
+    <div class="stat"><svg><use href="#clock"/></svg><span id="timeLabel">Tiempo</span><b id="time">00:00</b></div>
+    <div class="stat"><svg><use href="#fire"/></svg><span>Racha</span><b id="streak">×0</b></div>
+  </section>
+  <div class="actions">
+    <button id="new" class="key gold"><svg><use href="#play"/></svg>Nueva partida</button>
+    <button id="hint" class="key" title="Ver las cartas durante dos segundos"><svg><use href="#bulb"/></svg>Pista <span id="left">×2</span></button>
+    <button id="pauseGame" class="key"><svg><use href="#pause"/></svg>Pausa</button>
+  </div>
+  <section id="board" aria-label="Cartas"></section>
+</main>
+<div class="sr" id="speak" aria-live="polite" aria-atomic="true"></div>
+<dialog aria-labelledby="heading" class="panel">
+  <div class="top"><h2 id="heading"></h2><button id="closeModal" aria-label="Cerrar"><svg><use href="#close"/></svg></button></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>
